@@ -3,48 +3,825 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Site</title>
+  <title>Jun // Personal Page</title>
   <style>
+    /* ==========================================================================
+       Catppuccin Macchiato Design Tokens
+       ========================================================================== */
     :root {
-      --bg: #24273A;
-      --fg: #CAD3F5;
-      --accent: #C6A0F6;
-      --surface: #363A4F;
+      --base: #24273A;
+      --mantle: #1E2030;
+      --crust: #181926;
+      --surface0: #363A4F;
+      --surface1: #494D64;
+      --text: #CAD3F5;
+      --subtext0: #A5ADCB;
+      --mauve: #C6A0F6;
+      --blue: #8AADF4;
+      --green: #A6DA95;
+      --red: #ED8796;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    body {
       margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--fg);
+      background-color: var(--base);
+      color: var(--text);
+      font-family: var(--font-sans);
       line-height: 1.6;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     ::selection {
-      background-color: var(--accent);
-      color: var(--bg);
+      background-color: var(--mauve);
+      color: var(--crust);
+    }
+
+    /* ==========================================================================
+       Interactive Canvas Background
+       ========================================================================== */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       Main Layout & Glassmorphic Card
+       ========================================================================== */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(30, 32, 48, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(198, 160, 246, 0.18);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(202, 211, 245, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ==========================================================================
+       Top Status Bar
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(73, 77, 100, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--subtext0);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(166, 218, 149, 0.65);
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.85;
+        box-shadow: 0 0 0 6px rgba(166, 218, 149, 0);
+      }
+    }
+
+    .clock {
+      color: var(--blue);
+      background: rgba(54, 58, 79, 0.55);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(138, 173, 244, 0.2);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       Hero Header
+       ========================================================================== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: var(--mauve);
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: var(--subtext0);
+      max-width: 54ch;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      background: rgba(54, 58, 79, 0.65);
+      border: 1px solid rgba(202, 211, 245, 0.12);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--mauve);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       Interactive Mini-Terminal
+       ========================================================================== */
+    .terminal {
+      background: rgba(24, 25, 38, 0.85);
+      border: 1px solid rgba(73, 77, 100, 0.6);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-mono);
+    }
+
+    .terminal-header {
+      background: rgba(30, 32, 48, 0.9);
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(73, 77, 100, 0.45);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot.red { background: var(--red); }
+    .dot.blue { background: var(--blue); }
+    .dot.green { background: var(--green); }
+
+    .terminal-title {
+      font-size: 0.76rem;
+      color: var(--subtext0);
+    }
+
+    .terminal-body {
+      padding: 0.95rem 1rem;
+      height: 210px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--surface1) transparent;
+    }
+
+    .terminal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .terminal-body::-webkit-scrollbar-thumb {
+      background-color: var(--surface1);
+      border-radius: 999px;
+    }
+
+    .term-line {
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .term-prompt {
+      color: var(--mauve);
+      font-weight: 600;
+    }
+
+    .term-cmd { color: var(--text); }
+    .term-muted { color: var(--subtext0); }
+    .term-blue { color: var(--blue); }
+    .term-green { color: var(--green); }
+    .term-red { color: var(--red); }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border-top: 1px solid rgba(73, 77, 100, 0.4);
+      background: rgba(30, 32, 48, 0.55);
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      caret-color: var(--mauve);
+    }
+
+    .terminal-input::placeholder {
+      color: rgba(165, 173, 203, 0.5);
+    }
+
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-top: 1px solid rgba(73, 77, 100, 0.3);
+      background: rgba(24, 25, 38, 0.6);
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--blue);
+      background: rgba(54, 58, 79, 0.55);
+      border: 1px solid rgba(138, 173, 244, 0.25);
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover, .chip:focus-visible {
+      background: rgba(198, 160, 246, 0.18);
+      border-color: var(--mauve);
+      color: var(--mauve);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       2x2 Quick Link Cards Grid
+       ========================================================================== */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      background: rgba(54, 58, 79, 0.45);
+      border: 1px solid rgba(202, 211, 245, 0.1);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .link-card:hover, .link-card:focus-visible {
+      transform: translateY(-2px);
+      background: rgba(54, 58, 79, 0.7);
+      border-color: var(--mauve);
+      box-shadow: 0 0 22px rgba(198, 160, 246, 0.22);
+      outline: none;
+    }
+
+    .link-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(30, 32, 48, 0.85);
+      border: 1px solid rgba(198, 160, 246, 0.2);
+      display: grid;
+      place-items: center;
+      color: var(--mauve);
+      flex-shrink: 0;
+    }
+
+    .link-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .link-desc {
+      font-size: 0.78rem;
+      color: var(--subtext0);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       Responsive Adjustments
+       ========================================================================== */
+    @media (max-width: 560px) {
+      .card {
+        padding: 1.25rem;
+        border-radius: 16px;
+      }
+
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal-body {
+        height: 190px;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <!-- Add your content here -->
+  <!-- Subtle interactive node/circuit canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <main class="wrapper">
+    <section class="card" aria-label="Personal Profile">
+      <!-- Top Bar: Status Indicator & Live Clock -->
+      <header class="top-bar">
+        <div class="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>online // exploring &amp; building</span>
+        </div>
+        <div class="clock" id="live-clock" aria-live="off">00:00:00</div>
+      </header>
+
+      <!-- Hero Header -->
+      <div class="hero">
+        <h1>Hey, I'm <span>Jun</span>.</h1>
+        <p>Tinkering with hardware, code, and cameras.</p>
+        <div class="tags" aria-label="Interests">
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">Photography</span>
+          <span class="tag">Web</span>
+          <span class="tag">Rust / C++</span>
+        </div>
+      </div>
+
+      <!-- Interactive Mini-Terminal -->
+      <div class="terminal" aria-label="Interactive Terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot blue"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">jun@github-pages:~</span>
+          <span class="terminal-title">zsh</span>
+        </div>
+
+        <div class="terminal-body" id="terminal-output" role="log" aria-live="polite">
+          <div class="term-line term-muted">Welcome! Type <span class="term-blue">help</span> or click a command chip below.</div>
+        </div>
+
+        <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+          <span class="term-prompt">$</span>
+          <input
+            type="text"
+            id="terminal-input"
+            class="terminal-input"
+            placeholder="type a command (e.g. help, projects, ping)..."
+            aria-label="Terminal command input"
+          >
+        </form>
+
+        <div class="chip-bar" aria-label="Quick Commands">
+          <button type="button" class="chip" data-cmd="help">help</button>
+          <button type="button" class="chip" data-cmd="about">about</button>
+          <button type="button" class="chip" data-cmd="projects">projects</button>
+          <button type="button" class="chip" data-cmd="stack">stack</button>
+          <button type="button" class="chip" data-cmd="ping">ping</button>
+          <button type="button" class="chip" data-cmd="clear">clear</button>
+        </div>
+      </div>
+
+      <!-- 2x2 Quick Link Cards -->
+      <nav class="links-grid" aria-label="Quick Links">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="link-card">
+          <span class="link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+          </span>
+          <span class="link-meta">
+            <span class="link-title">GitHub</span>
+            <span class="link-desc">Repos &amp; open-source</span>
+          </span>
+        </a>
+
+        <a href="#projects" class="link-card" data-trigger-cmd="projects">
+          <span class="link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6"/>
+              <path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/>
+              <path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+            </svg>
+          </span>
+          <span class="link-meta">
+            <span class="link-title">Projects</span>
+            <span class="link-desc">Hardware &amp; firmware</span>
+          </span>
+        </a>
+
+        <a href="#gallery" class="link-card" data-trigger-cmd="about">
+          <span class="link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3"/>
+            </svg>
+          </span>
+          <span class="link-meta">
+            <span class="link-title">Gallery</span>
+            <span class="link-desc">Stills &amp; experiments</span>
+          </span>
+        </a>
+
+        <a href="mailto:hello@example.com" class="link-card">
+          <span class="link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </span>
+          <span class="link-meta">
+            <span class="link-title">Contact</span>
+            <span class="link-desc">Say hello anytime</span>
+          </span>
+        </a>
+      </nav>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. Live Digital Clock
+         ======================================================================== */
+      const clockEl = document.getElementById("live-clock");
+
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        clockEl.textContent = `${hh}:${mm}:${ss}`;
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* ========================================================================
+         2. Interactive Mini-Terminal
+         ======================================================================== */
+      const outputEl = document.getElementById("terminal-output");
+      const formEl = document.getElementById("terminal-form");
+      const inputEl = document.getElementById("terminal-input");
+      const chips = document.querySelectorAll(".chip");
+      const cmdLinks = document.querySelectorAll("[data-trigger-cmd]");
+
+      const history = [];
+      let historyIndex = -1;
+      let isPinging = false;
+
+      function appendLine(html, className = "") {
+        const div = document.createElement("div");
+        div.className = `term-line ${className}`.trim();
+        div.innerHTML = html;
+        outputEl.appendChild(div);
+        outputEl.scrollTop = outputEl.scrollHeight;
+      }
+
+      function runPing() {
+        if (isPinging) return;
+        isPinging = true;
+        appendLine(`PING jun.github.io (185.199.108.153): 56 data bytes`, "term-muted");
+
+        let count = 0;
+        const maxPings = 4;
+        const times = [];
+
+        const interval = setInterval(() => {
+          count++;
+          const ms = (11 + Math.random() * 8).toFixed(1);
+          times.push(parseFloat(ms));
+          appendLine(
+            `64 bytes from 185.199.108.153: icmp_seq=${count} ttl=58 <span class="term-green">time=${ms} ms</span>`
+          );
+
+          if (count >= maxPings) {
+            clearInterval(interval);
+            const avg = (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1);
+            appendLine(
+              `--- 4 packets transmitted, 4 received, 0% loss (avg ${avg} ms) ---`,
+              "term-blue"
+            );
+            isPinging = false;
+          }
+        }, 380);
+      }
+
+      const commands = {
+        help() {
+          appendLine(`<span class="term-blue">Available commands:</span>`);
+          appendLine(`  <span class="term-green">about</span>     — quick bio &amp; current focus`);
+          appendLine(`  <span class="term-green">projects</span>  — featured hardware &amp; code builds`);
+          appendLine(`  <span class="term-green">stack</span>     — languages &amp; tools I use`);
+          appendLine(`  <span class="term-green">ping</span>      — test connection latency`);
+          appendLine(`  <span class="term-green">clear</span>     — clear terminal output`);
+        },
+        about() {
+          appendLine(`Hi, I'm <span class="term-blue">Jun</span> — curious builder into microcontrollers,`);
+          appendLine(`systems programming, clean web interfaces, and photography.`);
+          appendLine(`Always learning, breaking things, and fixing them again.`, "term-muted");
+        },
+        projects() {
+          appendLine(`<span class="term-blue">[01] stm32-rust-node</span>  — Bare-metal Embassy sensor node on STM32`);
+          appendLine(`<span class="term-blue">[02] cferr-prank</span>      — Custom static error page experiments`);
+          appendLine(`<span class="term-blue">[03] lens-log</span>         — Minimalist EXIF &amp; film roll tracker`);
+        },
+        stack() {
+          appendLine(`<span class="term-green">Systems:</span>  Rust, C, C++, STM32 / ARM Cortex-M`);
+          appendLine(`<span class="term-green">Web:</span>      HTML, CSS, JavaScript, GitHub Pages`);
+          appendLine(`<span class="term-green">Tools:</span>    Git, probe-rs, Linux, VS Code`);
+        },
+        ping() {
+          runPing();
+        },
+        clear() {
+          outputEl.innerHTML = "";
+        }
+      };
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+
+        history.unshift(cmd);
+        historyIndex = -1;
+
+        if (cmd !== "clear") {
+          appendLine(`<span class="term-prompt">$</span> <span class="term-cmd">${cmd.replace(/</g, "&lt;")}</span>`);
+        }
+
+        if (Object.prototype.hasOwnProperty.call(commands, cmd)) {
+          commands[cmd]();
+        } else {
+          appendLine(
+            `zsh: command not found: <span class="term-red">${cmd.replace(/</g, "&lt;")}</span>. Type <span class="term-blue">help</span>.`,
+            "term-muted"
+          );
+        }
+      }
+
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        executeCommand(inputEl.value);
+        inputEl.value = "";
+      });
+
+      // Up / Down arrow command history navigation
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (historyIndex + 1 < history.length) {
+            historyIndex++;
+            inputEl.value = history[historyIndex];
+          }
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (historyIndex > 0) {
+            historyIndex--;
+            inputEl.value = history[historyIndex];
+          } else {
+            historyIndex = -1;
+            inputEl.value = "";
+          }
+        }
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          executeCommand(chip.dataset.cmd);
+          inputEl.focus();
+        });
+      });
+
+      cmdLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          executeCommand(link.dataset.triggerCmd);
+        });
+      });
+
+      /* ========================================================================
+         3. Interactive HTML5 Canvas Node & Circuit Background
+         ======================================================================== */
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const COLORS = ["#C6A0F6", "#8AADF4"];
+      const mouse = { x: null, y: null, radius: 150 };
+      let nodes = [];
+      let width = 0;
+      let height = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initNodes();
+      }
+
+      function initNodes() {
+        const count = Math.min(Math.max(Math.floor((width * height) / 18000), 28), 75);
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: 1.6 + Math.random() * 1.8,
+            color: COLORS[i % COLORS.length]
+          });
+        }
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener("mouseleave", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches.length > 0) {
+          mouse.x = e.touches[0].clientX;
+          mouse.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        const maxDist = 135;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+
+          // Gentle cursor repulsion/attraction drift
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = n.x - mouse.x;
+            const dy = n.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius && dist > 0.1) {
+              const force = (mouse.radius - dist) / mouse.radius;
+              n.x += (dx / dist) * force * 0.9;
+              n.y += (dy / dist) * force * 0.9;
+            }
+          }
+
+          n.x += n.vx;
+          n.y += n.vy;
+
+          // Soft wrap around edges
+          if (n.x < -10) n.x = width + 10;
+          if (n.x > width + 10) n.x = -10;
+          if (n.y < -10) n.y = height + 10;
+          if (n.y > height + 10) n.y = -10;
+
+          // Draw connecting circuit-like lines
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.28;
+              ctx.beginPath();
+              ctx.strokeStyle = n.color === "#C6A0F6"
+                ? `rgba(198, 160, 246, ${alpha.toFixed(3)})`
+                : `rgba(138, 173, 244, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          // Draw softly glowing node
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.shadowColor = n.color;
+          ctx.shadowBlur = 10;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.onload = function () {
+        try {
+          resizeCanvas();
+          animate();
+        } catch (err) {
+          console.error("Canvas initialization failed:", err);
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
